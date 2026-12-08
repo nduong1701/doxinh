@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Quản lý shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,700;9..144,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff1f4; --paper:#ffffff; --ink:#2b1236; --muted:#7a5d80; --line:#f2d3dd; --cherry:#e8285f; --butter:#ffd84d; --edge:#2b1236; --shadow:#2b1236; --ok:#1c8a5a; --scrim:rgba(43,18,54,.55);
+  --font-display:'Fraunces',Georgia,serif; --font-body:'Be Vietnam Pro',system-ui,sans-serif; color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#1c0f24;--paper:#2a1934;--ink:#fbeef4;--muted:#c6abcc;--line:#3e2a4a;--cherry:#ff4f82;--edge:#fbeef4;--shadow:#ff4f82;--ok:#4fd39a;--scrim:rgba(0,0,0,.65);color-scheme:dark;}
+}
+:root[data-theme="dark"]{--bg:#1c0f24;--paper:#2a1934;--ink:#fbeef4;--muted:#c6abcc;--line:#3e2a4a;--cherry:#ff4f82;--edge:#fbeef4;--shadow:#ff4f82;--ok:#4fd39a;--scrim:rgba(0,0,0,.65);color-scheme:dark;}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.5;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--cherry);outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto;padding:24px 16px 120px;display:flex;flex-direction:column;gap:18px}
+h1{font:800 30px/1.1 var(--font-display);letter-spacing:-.02em}
+h2{font:700 20px/1.2 var(--font-display)}
+.sub{color:var(--muted);font-size:14px}
+.card{background:var(--paper);border:2px solid var(--edge);border-radius:16px;padding:16px;box-shadow:4px 4px 0 var(--shadow);display:flex;flex-direction:column;gap:12px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}
+label.f span.h{font-weight:400;color:var(--muted)}
+input[type=text],input[type=url],input[type=password],select,textarea{width:100%;border:2px solid var(--edge);border-radius:12px;background:var(--bg);padding:10px 12px;font-size:15px}
+textarea{resize:vertical;min-height:72px}
+.btn{border:2px solid var(--edge);background:var(--paper);border-radius:12px;padding:9px 14px;font-weight:600;font-size:14px;cursor:pointer}
+.btn:hover{background:var(--butter);color:#2b1236}
+.btn.primary{background:var(--cherry);color:#fff;box-shadow:3px 3px 0 var(--shadow)}
+.btn.primary:hover{background:var(--cherry);color:#fff;transform:translate(1px,1px)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn.sm{padding:5px 10px;font-size:13px;border-radius:10px}
+.btn.danger{color:var(--cherry)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+details{font-size:14px}
+details summary{cursor:pointer;font-weight:600}
+details ol{padding-left:20px;margin-top:8px;display:flex;flex-direction:column;gap:4px;color:var(--muted)}
+.note{font-size:13px;color:var(--muted)}
+.err{color:var(--cherry);font-size:13px;font-weight:600;min-height:1.2em}
+.tabs{display:flex;gap:8px}
+.tab{flex:1;border:2px solid var(--edge);background:var(--paper);border-radius:12px;padding:9px;font-weight:700;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.group{display:flex;flex-direction:column;gap:8px}
+.group h3{font:700 15px var(--font-body);color:var(--muted);margin-top:6px}
+.prod{display:flex;gap:10px;align-items:center;background:var(--paper);border:2px solid var(--edge);border-radius:14px;padding:8px}
+.thumb{flex:none;width:52px;height:52px;border-radius:10px;border:2px solid var(--edge);overflow:hidden;background:var(--line);display:grid;place-items:center;font-size:11px;color:var(--muted)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.pn{flex:1;min-width:0;font-size:14px;font-weight:600;line-height:1.3;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.acts{display:flex;gap:4px;flex:none;flex-wrap:wrap;justify-content:flex-end;max-width:132px}
+.savebar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--paper);border-top:2px solid var(--edge);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;gap:12px}
+.savebar[hidden]{display:none}
+.savebar .in{max-width:560px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:60;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;text-align:center}
+#toast[hidden]{display:none}
+.sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.scrim{position:absolute;inset:0;background:var(--scrim)}
+.panel{position:relative;width:100%;max-width:560px;max-height:92%;overflow:auto;background:var(--paper);border-radius:22px 22px 0 0;border:2px solid var(--edge);border-bottom:0;padding:16px 16px 24px;display:flex;flex-direction:column;gap:12px}
+.pic-prev{width:120px;height:120px;border-radius:14px;border:2px solid var(--edge);overflow:hidden;background:var(--line);display:grid;place-items:center;color:var(--muted);font-size:13px;text-align:center}
+.pic-prev img{width:100%;height:100%;object-fit:cover}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.chk input{width:20px;height:20px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>Quản lý shop</h1>
+    <p class="sub" id="repo-line">Trang này chỉ dùng được khi bạn nhập mã truy cập của riêng bạn.</p>
+  </header>
+
+  <section id="connect" class="card">
+    <h2>Kết nối với GitHub</h2>
+    <label class="f">Repo của bạn <span class="h">dạng tên-github/tên-repo</span>
+      <input id="repo" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ten-github/ten-repo">
+    </label>
+    <label class="f">Mã truy cập (token)
+      <input id="token" type="password" autocomplete="off" placeholder="github_pat_...">
+    </label>
+    <p class="err" id="connect-err" role="alert"></p>
+    <button class="btn primary" id="connect-btn" type="button">Kết nối</button>
+    <details>
+      <summary>Tạo mã truy cập ở đâu?</summary>
+      <ol>
+        <li>Mở github.com, bấm ảnh đại diện > Settings > Developer settings.</li>
+        <li>Personal access tokens > Fine-grained tokens > Generate new token.</li>
+        <li>Đặt tên (ví dụ "quan ly shop"), chọn hạn dùng (ví dụ 1 năm).</li>
+        <li>Repository access: chọn "Only select repositories", chọn đúng repo của shop.</li>
+        <li>Permissions > Repository permissions > Contents: chọn "Read and write".</li>
+        <li>Bấm Generate token, sao chép mã và dán vào ô trên.</li>
+      </ol>
+    </details>
+    <p class="note">Mã này giống mật khẩu: chỉ lưu trên thiết bị của bạn, không gửi cho ai, không đăng lên mạng. Dùng điện thoại hay máy tính khác thì phải nhập lại.</p>
+  </section>
+
+  <section id="app" hidden>
+    <div class="row" style="justify-content:space-between;margin-bottom:12px">
+      <span class="note" id="who"></span>
+      <button class="btn sm" id="logout" type="button">Đăng xuất</button>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tab-p" aria-selected="true" type="button">Sản phẩm</button>
+      <button class="tab" role="tab" id="tab-s" aria-selected="false" type="button">Thông tin shop</button>
+    </div>
+
+    <div id="pane-p" style="margin-top:14px;display:flex;flex-direction:column;gap:12px">
+      <button class="btn primary" id="add-btn" type="button">+ Thêm sản phẩm</button>
+      <div id="plist" class="group"></div>
+    </div>
+
+    <div id="pane-s" class="card" style="margin-top:14px" hidden>
+      <label class="f">Tên shop <input id="s-name" type="text"></label>
+      <label class="f">Cụm chữ được tô màu trong tên <span class="h">phải trùng một đoạn trong tên shop</span><input id="s-hi" type="text"></label>
+      <label class="f">Dòng chữ viết tay <input id="s-note" type="text"></label>
+      <label class="f">Lời giới thiệu <textarea id="s-bio"></textarea></label>
+      <h2>Nút kênh</h2>
+      <p class="note">Nút đầu tiên là nút đỏ lớn.</p>
+      <div id="s-ch" style="display:flex;flex-direction:column;gap:12px"></div>
+    </div>
+  </section>
+</main>
+
+<div class="savebar" id="savebar" hidden>
+  <div class="in"><span class="note" id="dirty-note">Có thay đổi chưa lưu</span><button class="btn primary" id="save" type="button">Lưu lên trang</button></div>
+</div>
+<div id="toast" role="status" hidden></div>
+
+<div class="sheet" id="editor" hidden>
+  <div class="scrim" id="ed-scrim"></div>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="ed-title">
+    <h2 id="ed-title">Thêm sản phẩm</h2>
+    <label class="f">Tên sản phẩm <input id="e-name" type="text" autocomplete="off"></label>
+    <label class="f">Nhóm <span class="h">chọn nhóm có sẵn hoặc gõ nhóm mới</span><input id="e-cat" type="text" list="cat-list" autocomplete="off"></label>
+    <datalist id="cat-list"></datalist>
+    <label class="f">Link mua <span class="h">bắt đầu bằng https://</span><input id="e-url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://s.shopee.vn/..."></label>
+    <label class="f">Bán ở đâu <span class="h">hiện ở dòng "Xem trên ..."</span><input id="e-store" type="text" list="store-list" autocomplete="off"></label>
+    <datalist id="store-list"><option value="Shopee"><option value="TikTok Shop"><option value="Lazada"></datalist>
+    <div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">
+      Ảnh sản phẩm
+      <div class="row">
+        <div class="pic-prev" id="e-prev">Chưa có ảnh</div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <label class="btn" for="e-file" style="display:inline-block;text-align:center">Chọn ảnh</label>
+          <input id="e-file" type="file" accept="image/*" hidden>
+          <button class="btn sm danger" id="e-rmimg" type="button">Bỏ ảnh</button>
+        </div>
+      </div>
+      <span class="note" style="font-weight:400">Ảnh tự thu nhỏ cho nhẹ trước khi đưa lên.</span>
+    </div>
+    <label class="chk"><input id="e-new" type="checkbox"> Gắn nhãn "mới"</label>
+    <label class="f" id="e-pos-wrap">Vị trí trong nhóm
+      <select id="e-pos"><option value="top">Lên đầu nhóm</option><option value="bottom">Xuống cuối nhóm</option></select>
+    </label>
+    <p class="err" id="e-err" role="alert"></p>
+    <div class="row" style="justify-content:flex-end">
+      <button class="btn" id="e-cancel" type="button">Hủy</button>
+      <button class="btn primary" id="e-ok" type="button">Xong</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const LS = { get(k){ try{ return localStorage.getItem(k) }catch(e){ return null } }, set(k,v){ try{ localStorage.setItem(k,v) }catch(e){} }, del(k){ try{ localStorage.removeItem(k) }catch(e){} } };
+const $ = id => document.getElementById(id);
+const state = { repo:'', token:'', branch:'main', sha:'', data:null, dirty:false, editing:-1, pending:null, imgRemoved:false };
+
+/* ---------- tiện ích ---------- */
+const fold = s => String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
+const slugify = s => fold(s).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40) || 'anh';
+function toB64(str){ const b = new TextEncoder().encode(str); let bin=''; for(let i=0;i<b.length;i+=0x8000) bin += String.fromCharCode.apply(null, b.subarray(i,i+0x8000)); return btoa(bin); }
+function fromB64(b64){ const bin = atob(b64.replace(/\s/g,'')); return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))); }
+function toast(msg, ms=3500){ const t=$('toast'); t.textContent=msg; t.hidden=false; clearTimeout(toast._t); if(ms) toast._t=setTimeout(()=>{t.hidden=true},ms); }
+function imgSrc(u){ if(typeof u!=='string'||!u) return ''; if(/^https:\/\//.test(u)) return u; return (/^[\w\-][\w\-. %()]*(\/[\w\-. %()]+)*$/.test(u) && !u.includes('..')) ? u : ''; }
+function guessRepo(){
+  const h = location.hostname;
+  if(!h.endsWith('.github.io')) return '';
+  const owner = h.split('.')[0];
+  const seg = location.pathname.split('/').filter(Boolean)[0];
+  const repo = (seg && !seg.includes('.')) ? seg : owner + '.github.io';
+  return owner + '/' + repo;
+}
+function setDirty(v){ state.dirty = v; $('savebar').hidden = !v; }
+
+/* ---------- GitHub API ---------- */
+async function gh(path, opts={}){
+  const res = await fetch('https://api.github.com/repos/' + state.repo + path, Object.assign({}, opts, { headers: Object.assign({ 'Authorization':'Bearer '+state.token, 'Accept':'application/vnd.github+json', 'X-GitHub-Api-Version':'2022-11-28' }, opts.headers||{}) }));
+  if(res.status === 401) throw new Error('Mã truy cập sai hoặc đã hết hạn. Hãy tạo mã mới.');
+  if(res.status === 403) throw new Error('Mã truy cập không đủ quyền hoặc bị giới hạn. Kiểm tra quyền Contents: Read and write.');
+  if(res.status === 404) throw new Error('Không tìm thấy repo hoặc file. Kiểm tra tên repo và mã truy cập có chọn đúng repo.');
+  if(res.status === 409 || res.status === 422){ const e = new Error('File trên GitHub vừa bị thay đổi ở nơi khác. Tải lại trang rồi làm lại.'); e.conflict = true; throw e; }
+  if(!res.ok) throw new Error('GitHub báo lỗi ' + res.status);
+  return res.json();
+}
+async function loadData(){
+  const info = await gh('');
+  state.branch = info.default_branch || 'main';
+  const f = await gh('/contents/products.json?ref=' + encodeURIComponent(state.branch) + '&_=' + Date.now());
+  state.sha = f.sha;
+  const d = JSON.parse(fromB64(f.content));
+  d.shop = d.shop || {}; d.channels = d.channels || []; d.products = d.products || [];
+  state.data = d;
+}
+
+/* ---------- kết nối ---------- */
+async function connect(){
+  const repo = $('repo').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\/+$/,'');
+  const token = $('token').value.trim();
+  const err = $('connect-err'); err.textContent = '';
+  if(!/^[\w.-]+\/[\w.-]+$/.test(repo)){ err.textContent = 'Tên repo cần có dạng ten-github/ten-repo.'; return; }
+  if(!token){ err.textContent = 'Hãy dán mã truy cập.'; return; }
+  state.repo = repo; state.token = token;
+  $('connect-btn').disabled = true; $('connect-btn').textContent = 'Đang kết nối…';
+  try{
+    await loadData();
+    LS.set('shop.repo', repo); LS.set('shop.token', token);
+    showApp();
+  }catch(e){
+    err.textContent = e.message || 'Không kết nối được.';
+  }finally{
+    $('connect-btn').disabled = false; $('connect-btn').textContent = 'Kết nối';
+  }
+}
+function showApp(){
+  $('connect').hidden = true; $('app').hidden = false;
+  $('who').textContent = 'Đang quản lý: ' + state.repo;
+  $('repo-line').textContent = 'Sửa xong bấm "Lưu lên trang". Khoảng 1 phút sau trang công khai sẽ cập nhật.';
+  renderProducts(); renderShop(); setDirty(false);
+}
+function logout(){
+  if(state.dirty && !confirm('Có thay đổi chưa lưu. Vẫn đăng xuất?')) return;
+  LS.del('shop.token'); location.reload();
+}
+
+/* ---------- sản phẩm ---------- */
+function groups(){
+  const m = new Map();
+  state.data.products.forEach((p,i) => { const c = p.cat || 'Khác'; if(!m.has(c)) m.set(c, []); m.get(c).push(i); });
+  return [...m.entries()];
+}
+function thumbOf(p){
+  const t = document.createElement('div'); t.className = 'thumb';
+  const src = p._pending ? p._pending.dataUrl : imgSrc(p.img);
+  if(src){ const im = new Image(); im.src = src; im.alt = ''; t.appendChild(im); } else t.textContent = 'Chưa có ảnh';
+  return t;
+}
+function btn(label, cls, fn){ const b = document.createElement('button'); b.type='button'; b.className='btn sm'+(cls?' '+cls:''); b.textContent=label; b.onclick=fn; return b; }
+function renderProducts(){
+  const box = $('plist'); box.textContent = '';
+  if(!state.data.products.length){ const p = document.createElement('p'); p.className='note'; p.textContent='Chưa có sản phẩm. Bấm "+ Thêm sản phẩm".'; box.appendChild(p); return; }
+  groups().forEach(([cat, idxs]) => {
+    const g = document.createElement('div'); g.className = 'group';
+    const h = document.createElement('h3'); h.textContent = cat + ' (' + idxs.length + ')'; g.appendChild(h);
+    idxs.forEach((i, k) => {
+      const p = state.data.products[i];
+      const row = document.createElement('div'); row.className = 'prod';
+      const pn = document.createElement('div'); pn.className = 'pn'; pn.textContent = p.name;
+      const sm = document.createElement('small'); sm.textContent = (p.store || '') + (p.new ? ' · mới' : ''); pn.appendChild(sm);
+      const acts = document.createElement('div'); acts.className = 'acts';
+      const up = btn('↑', '', () => move(i, -1)); up.setAttribute('aria-label','Đưa lên'); up.disabled = k === 0;
+      const dn = btn('↓', '', () => move(i, 1)); dn.setAttribute('aria-label','Đưa xuống'); dn.disabled = k === idxs.length - 1;
+      acts.append(up, dn, btn('Sửa', '', () => openEditor(i)), btn('Xóa', 'danger', () => removeProduct(i)));
+      row.append(thumbOf(p), pn, acts); g.appendChild(row);
+    });
+    box.appendChild(g);
+  });
+}
+function move(i, dir){
+  const arr = state.data.products, cat = arr[i].cat;
+  let j = i + dir; while(j >= 0 && j < arr.length && arr[j].cat !== cat) j += dir;
+  if(j < 0 || j >= arr.length) return;
+  [arr[i], arr[j]] = [arr[j], arr[i]]; setDirty(true); renderProducts();
+}
+function removeProduct(i){
+  if(!confirm('Xóa "' + state.data.products[i].name + '"?')) return;
+  state.data.products.splice(i, 1); setDirty(true); renderProducts();
+}
+
+/* ---------- form thêm / sửa ---------- */
+function setPrev(){
+  const box = $('e-prev'); box.textContent = '';
+  const src = state.pending ? state.pending.dataUrl : (state.imgRemoved ? '' : imgSrc((state.data.products[state.editing]||{}).img));
+  if(src){ const im = new Image(); im.src = src; im.alt = ''; box.appendChild(im); } else box.textContent = 'Chưa có ảnh';
+}
+function openEditor(i){
+  state.editing = i; state.pending = null; state.imgRemoved = false;
+  const p = i >= 0 ? state.data.products[i] : {};
+  $('ed-title').textContent = i >= 0 ? 'Sửa sản phẩm' : 'Thêm sản phẩm';
+  $('e-name').value = p.name || ''; $('e-cat').value = p.cat || ''; $('e-url').value = p.url || '';
+  $('e-store').value = p.store || 'Shopee'; $('e-new').checked = !!p.new; $('e-err').textContent = ''; $('e-file').value = '';
+  if(i >= 0 && p._pending){ state.pending = p._pending; }
+  $('e-pos-wrap').hidden = i >= 0;
+  const dl = $('cat-list'); dl.textContent = '';
+  groups().forEach(([c]) => { const o = document.createElement('option'); o.value = c; dl.appendChild(o); });
+  setPrev(); $('editor').hidden = false; $('e-name').focus();
+}
+function closeEditor(){ $('editor').hidden = true; }
+async function resizeImage(file){
+  const url = URL.createObjectURL(file);
+  try{
+    const img = await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('Không đọc được ảnh này. Thử ảnh JPG hoặc PNG.')); im.src = url; });
+    const sc = Math.min(1, 900 / Math.max(img.width, img.height));
+    const c = document.createElement('canvas'); c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
+    const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(img, 0, 0, c.width, c.height);
+    const dataUrl = c.toDataURL('image/jpeg', 0.85);
+    return { dataUrl, b64: dataUrl.split(',')[1] };
+  } finally { URL.revokeObjectURL(url); }
+}
+async function onFile(e){
+  const f = e.target.files && e.target.files[0]; if(!f) return;
+  $('e-err').textContent = '';
+  try{ state.pending = await resizeImage(f); state.imgRemoved = false; setPrev(); }
+  catch(err){ $('e-err').textContent = err.message; }
+}
+function saveEditor(){
+  const name = $('e-name').value.trim(), cat = $('e-cat').value.trim(), url = $('e-url').value.trim(), store = $('e-store').value.trim();
+  const err = $('e-err'); err.textContent = '';
+  if(!name){ err.textContent = 'Hãy nhập tên sản phẩm.'; return; }
+  if(!cat){ err.textContent = 'Hãy chọn hoặc nhập nhóm.'; return; }
+  if(!/^https:\/\/\S+$/.test(url)){ err.textContent = 'Link mua phải bắt đầu bằng https://'; return; }
+  const arr = state.data.products;
+  if(state.editing >= 0){
+    const p = arr[state.editing];
+    Object.assign(p, { name, cat, url, store });
+    if(p.new !== undefined || $('e-new').checked){ if($('e-new').checked) p.new = true; else delete p.new; }
+    if(state.pending) p._pending = state.pending;
+    if(state.imgRemoved){ delete p.img; delete p._pending; }
+  } else {
+    const p = { name, cat, url, store, hue: Math.floor(Math.random() * 360), icon: 'heart' };
+    if($('e-new').checked) p.new = true;
+    if(state.pending) p._pending = state.pending;
+    const idxs = arr.map((q, i) => q.cat === cat ? i : -1).filter(i => i >= 0);
+    let at = arr.length;
+    if(idxs.length) at = $('e-pos').value === 'top' ? idxs[0] : idxs[idxs.length - 1] + 1;
+    arr.splice(at, 0, p);
+  }
+  setDirty(true); closeEditor(); renderProducts();
+}
+
+/* ---------- thông tin shop ---------- */
+function renderShop(){
+  const s = state.data.shop;
+  $('s-name').value = s.name || ''; $('s-hi').value = s.highlight || ''; $('s-note').value = s.note || ''; $('s-bio').value = s.bio || '';
+  const box = $('s-ch'); box.textContent = '';
+  state.data.channels.forEach((c, i) => {
+    const card = document.createElement('div'); card.className = 'card'; card.style.boxShadow = 'none';
+    [['label','Tên nút'],['note','Dòng nhỏ bên dưới'],['url','Link (https://...)']].forEach(([k, lab]) => {
+      const l = document.createElement('label'); l.className = 'f'; l.textContent = lab;
+      const inp = document.createElement('input'); inp.type = 'text'; inp.value = c[k] || ''; inp.dataset.ch = i; inp.dataset.k = k;
+      if(k === 'url'){ inp.inputMode = 'url'; inp.autocapitalize = 'off'; inp.spellcheck = false; }
+      l.appendChild(inp); card.appendChild(l);
+    });
+    box.appendChild(card);
+  });
+}
+function collectShop(){
+  const s = state.data.shop;
+  s.name = $('s-name').value.trim(); s.highlight = $('s-hi').value.trim(); s.note = $('s-note').value.trim(); s.bio = $('s-bio').value.trim();
+  document.querySelectorAll('#s-ch input').forEach(inp => { state.data.channels[+inp.dataset.ch][inp.dataset.k] = inp.value.trim(); });
+}
+
+/* ---------- lưu ---------- */
+async function save(){
+  collectShop();
+  for(const c of state.data.channels){ if(c.url && !/^https:\/\/\S+$/.test(c.url)){ toast('Link nút "' + (c.label||'') + '" phải bắt đầu bằng https://', 5000); return; } }
+  const b = $('save'); b.disabled = true; b.textContent = 'Đang lưu…';
+  try{
+    const prods = state.data.products;
+    for(const p of prods){
+      if(!p._pending) continue;
+      const path = 'images/' + slugify(p.name) + '-' + Date.now().toString(36) + '.jpg';
+      toast('Đang tải ảnh "' + p.name + '"…', 0);
+      await gh('/contents/' + path, { method:'PUT', body: JSON.stringify({ message: 'Thêm ảnh ' + p.name, content: p._pending.b64, branch: state.branch }) });
+      p.img = path; delete p._pending;
+    }
+    const clean = Object.assign({}, state.data, { products: prods.map(p => { const o = {}; ['name','cat','url','store','img','new','hue','icon'].forEach(k => { if(p[k] !== undefined && p[k] !== '') o[k] = p[k]; }); return o; }) });
+    toast('Đang lưu danh sách…', 0);
+    const r = await gh('/contents/products.json', { method:'PUT', body: JSON.stringify({ message: 'Cập nhật sản phẩm từ trang quản lý', content: toB64(JSON.stringify(clean, null, 2) + '\n'), sha: state.sha, branch: state.branch }) });
+    state.sha = r.content.sha;
+    setDirty(false); renderProducts();
+    toast('Đã lưu. Khoảng 1 phút nữa trang công khai sẽ cập nhật.', 6000);
+  }catch(e){
+    toast(e.message || 'Lưu không thành công.', 8000); renderProducts();
+  }finally{
+    b.disabled = false; b.textContent = 'Lưu lên trang';
+  }
+}
+
+/* ---------- nối sự kiện ---------- */
+$('connect-btn').onclick = connect;
+$('token').addEventListener('keydown', e => { if(e.key === 'Enter') connect(); });
+$('logout').onclick = logout;
+$('add-btn').onclick = () => openEditor(-1);
+$('e-ok').onclick = saveEditor;
+$('e-cancel').onclick = closeEditor;
+$('ed-scrim').onclick = closeEditor;
+$('e-file').addEventListener('change', onFile);
+$('e-rmimg').onclick = () => { state.pending = null; state.imgRemoved = true; $('e-file').value = ''; setPrev(); };
+$('save').onclick = save;
+$('tab-p').onclick = () => { $('tab-p').setAttribute('aria-selected','true'); $('tab-s').setAttribute('aria-selected','false'); $('pane-p').hidden = false; $('pane-s').hidden = true; };
+$('tab-s').onclick = () => { $('tab-s').setAttribute('aria-selected','true'); $('tab-p').setAttribute('aria-selected','false'); $('pane-s').hidden = false; $('pane-p').hidden = true; };
+$('pane-s').addEventListener('input', () => setDirty(true));
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && !$('editor').hidden) closeEditor(); });
+window.addEventListener('beforeunload', e => { if(state.dirty){ e.preventDefault(); e.returnValue = ''; } });
+
+$('repo').value = LS.get('shop.repo') || guessRepo();
+const savedToken = LS.get('shop.token');
+if(savedToken && $('repo').value){ $('token').value = savedToken; connect(); }
+</script>
+</body>
+</html>
