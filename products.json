@@ -23,19 +23,12 @@
   ],
   "products": [
     {
-      "name": "Kẹp tóc nơ satin (mẫu)",
-      "cat": "Phụ kiện",
-      "url": "https://shopee.vn",
+      "name": "Đầm Váy Lụa Satin Tay Dài Loe",
+      "cat": "Váy",
+      "url": "https://s.shopee.vn/5AufcUsRSU",
       "store": "Shopee",
-      "hue": 340,
-      "icon": "bow",
-      "new": true
-    },
-    {
-      "name": "Scrunchie lụa mềm 3 màu (mẫu)",
-      "cat": "Phụ kiện",
-      "url": "https://shopee.vn",
-      "store": "Shopee",
+      "img": "images/dam-vay-lua-satin-tay-dai-loe-mxez66js.jpg",
+      "new": true,
       "hue": 300,
       "icon": "bow"
     },
@@ -52,9 +45,9 @@
       "cat": "Túi xinh",
       "url": "https://shopee.vn",
       "store": "Shopee",
+      "new": true,
       "hue": 20,
-      "icon": "bag",
-      "new": true
+      "icon": "bag"
     },
     {
       "name": "Cốc sứ hình đám mây (mẫu)",
@@ -77,9 +70,9 @@
       "cat": "Làm đẹp",
       "url": "https://shopee.vn",
       "store": "Shopee",
+      "new": true,
       "hue": 280,
-      "icon": "mirror",
-      "new": true
+      "icon": "mirror"
     },
     {
       "name": "Sổ tay bìa vải kẻ ô (mẫu)",
