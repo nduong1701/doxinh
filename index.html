@@ -8,17 +8,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;1,9..144,600&family=Pangolin&display=swap" rel="stylesheet">
 <style>
-/* Ý tưởng: góc scrapbook của một cửa hàng nhỏ. Huy hiệu chữ xoay, dải ruy băng chạy chữ, sản phẩm là ảnh polaroid dán băng keo, giá là sticker tròn. */
+/* Bố cục: hero nhỏ, 2 nút kênh, thanh tìm kiếm + danh mục dính trên cùng, rồi từng nhóm sản phẩm (ảnh và tên xen kẽ trái phải). Không hiện giá. */
 :root{
   --bg:#fff1f4; --dot:#f6d5df; --paper:#ffffff; --ink:#2b1236; --muted:#7a5d80; --line:#f2d3dd;
-  --cherry:#e8285f; --butter:#ffd84d; --mint:#9de6cf; --lilac:#dccbff; --edge:#2b1236; --shadow:#2b1236;
+  --cherry:#e8285f; --butter:#ffd84d; --edge:#2b1236; --shadow:#2b1236; --scrim:rgba(43,18,54,.55);
   --font-display:'Fraunces',Georgia,serif; --font-body:'Be Vietnam Pro',system-ui,sans-serif; --font-hand:'Pangolin','Be Vietnam Pro',cursive;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){--bg:#1c0f24;--dot:#2c1b36;--paper:#2a1934;--ink:#fbeef4;--muted:#c6abcc;--line:#3e2a4a;--cherry:#ff4f82;--mint:#4fbf9d;--lilac:#7a66b8;--edge:#fbeef4;--shadow:#ff4f82;color-scheme:dark;}
+  :root:not([data-theme="light"]){--bg:#1c0f24;--dot:#2c1b36;--paper:#2a1934;--ink:#fbeef4;--muted:#c6abcc;--line:#3e2a4a;--cherry:#ff4f82;--edge:#fbeef4;--shadow:#ff4f82;--scrim:rgba(0,0,0,.65);color-scheme:dark;}
 }
-:root[data-theme="dark"]{--bg:#1c0f24;--dot:#2c1b36;--paper:#2a1934;--ink:#fbeef4;--muted:#c6abcc;--line:#3e2a4a;--cherry:#ff4f82;--mint:#4fbf9d;--lilac:#7a66b8;--edge:#fbeef4;--shadow:#ff4f82;color-scheme:dark;}
+:root[data-theme="dark"]{--bg:#1c0f24;--dot:#2c1b36;--paper:#2a1934;--ink:#fbeef4;--muted:#c6abcc;--line:#3e2a4a;--cherry:#ff4f82;--edge:#fbeef4;--shadow:#ff4f82;--scrim:rgba(0,0,0,.65);color-scheme:dark;}
 
 *{box-sizing:border-box;margin:0}
 html,body{background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.5;-webkit-text-size-adjust:100%}
@@ -26,27 +26,20 @@ body{background-image:radial-gradient(var(--dot) 1.2px,transparent 1.4px);backgr
 a{color:inherit;text-decoration:none}
 button,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--cherry);outline-offset:3px}
-.wrap{max-width:520px;margin:0 auto;padding:28px 18px 56px;display:flex;flex-direction:column;gap:30px}
+.wrap{max-width:520px;margin:0 auto;padding:28px 18px 56px;display:flex;flex-direction:column;gap:22px}
 
 /* hero */
-.hero{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
-.seal{position:relative;width:132px;height:132px}
+.hero{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.seal{position:relative;width:108px;height:108px}
 .ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 26s linear infinite}
-.ring text{font:700 10.5px var(--font-body);letter-spacing:1px;fill:var(--ink)}
-.seal-core{position:absolute;inset:30px;border-radius:50%;background:var(--butter);border:2px solid #2b1236;display:grid;place-items:center;box-shadow:3px 3px 0 var(--shadow)}
-.seal-core svg{width:40%;height:40%}
+.ring text{font:700 9px var(--font-body);letter-spacing:1px;fill:var(--ink)}
+.seal-core{position:absolute;inset:25px;border-radius:50%;background:var(--butter);border:2px solid #2b1236;display:grid;place-items:center;box-shadow:3px 3px 0 var(--shadow)}
+.seal-core svg{width:42%;height:42%}
 @keyframes spin{to{transform:rotate(360deg)}}
-h1{font:800 clamp(42px,12.5vw,60px)/.95 var(--font-display);letter-spacing:-.025em;text-wrap:balance}
+h1{font:800 clamp(38px,11.5vw,54px)/.95 var(--font-display);letter-spacing:-.025em;text-wrap:balance}
 h1 em{display:inline-block;font-style:italic;font-weight:600;color:var(--cherry);padding:0 .08em;background:linear-gradient(transparent 60%,var(--butter) 60%,var(--butter) 88%,transparent 88%)}
 .note{font:20px/1.2 var(--font-hand);color:var(--muted);transform:rotate(-2deg)}
 .bio{color:var(--muted);font-size:15px;max-width:34ch;text-wrap:balance}
-
-/* ruy băng chạy chữ */
-.ribbon{margin:0 -40px;transform:rotate(-2deg);background:var(--cherry);color:#fff;border-block:2px solid var(--edge);overflow:hidden;padding:9px 0}
-.track{display:flex;width:max-content;animation:marquee 26s linear infinite}
-.track span{padding:0 14px;font:700 13px var(--font-body);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
-.track .sep{color:var(--butter);padding:0}
-@keyframes marquee{to{transform:translateX(-50%)}}
 
 /* nút kênh */
 .links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -60,41 +53,54 @@ h1 em{display:inline-block;font-style:italic;font-weight:600;color:var(--cherry)
 .btn.main .go svg{width:20px;height:20px}
 .links .btn:last-child:nth-child(even){grid-column:1/-1}
 
-/* kệ */
-.shelf-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-h2{font:700 28px/1.1 var(--font-display);letter-spacing:-.01em}
-.count{font:18px var(--font-hand);color:var(--muted)}
-.tools{display:flex;flex-direction:column;gap:12px;margin-top:14px}
-.search{position:relative}
+/* thanh tìm kiếm và danh mục (dính khi cuộn) */
+.bar{position:sticky;top:0;z-index:20;margin:0 -18px;padding:10px 18px 10px;background:var(--bg);border-bottom:2px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.search{position:relative;display:block}
 .search svg{position:absolute;left:15px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--muted);pointer-events:none}
-.search input{width:100%;border:2px solid var(--edge);border-radius:999px;background:var(--paper);padding:11px 16px 11px 42px;font-size:15px}
+.search input{width:100%;border:2px solid var(--edge);border-radius:999px;background:var(--paper);padding:10px 16px 10px 42px;font-size:15px}
 .search input::placeholder{color:var(--muted)}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 8px;margin:0 -4px;scrollbar-width:none}
+.chiprow{display:flex;align-items:center;gap:8px}
+.chips{flex:1;min-width:0;display:flex;gap:8px;overflow-x:auto;padding:2px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;border:2px solid var(--edge);background:var(--paper);font-weight:600;font-size:14px;padding:6px 14px;border-radius:999px;cursor:pointer;transform:rotate(var(--r,0deg));transition:transform .15s}
-.chip:hover{transform:rotate(0)}
-.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.chip{flex:none;border:2px solid var(--edge);background:var(--paper);font-weight:600;font-size:14px;padding:6px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.chip:hover{background:var(--butter);color:#2b1236}
+.more{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid var(--edge);background:var(--butter);color:#2b1236;display:grid;place-items:center;cursor:pointer;box-shadow:2px 2px 0 var(--shadow)}
+.more svg{width:18px;height:18px}
 
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 16px;margin-top:26px}
-.card{position:relative;display:flex;flex-direction:column;background:var(--paper);padding:8px 8px 12px;border-radius:6px;box-shadow:0 14px 26px -16px rgba(43,18,54,.55),0 0 0 1px var(--line);transform:rotate(var(--r,0deg));transition:transform .2s}
-.card:hover{transform:rotate(0) translateY(-4px)}
-.card::before{content:"";position:absolute;top:-10px;left:50%;width:60px;height:19px;margin-left:-30px;background:var(--tape,var(--mint));opacity:.85;transform:rotate(var(--tr,-3deg));z-index:3}
-.photo{position:relative}
-.pic{aspect-ratio:1/1;border-radius:4px;overflow:hidden;display:grid;place-items:center}
-.pic img{width:100%;height:100%;object-fit:cover;display:block}
-.pic svg{width:40%;height:40%}
-.price{position:absolute;right:-10px;bottom:-16px;width:62px;height:62px;border-radius:50%;background:var(--butter);color:#2b1236;border:2px solid #2b1236;display:grid;place-items:center;font:800 17px var(--font-display);font-variant-numeric:tabular-nums;transform:rotate(-10deg);z-index:2}
-.off{position:absolute;top:6px;left:6px;width:50px;height:50px;display:grid;place-items:center;background:var(--cherry);color:#fff;font:700 12px var(--font-body);clip-path:polygon(50% 0%,61% 13%,78% 7%,80% 24%,96% 28%,89% 44%,100% 58%,85% 67%,87% 84%,70% 85%,62% 100%,50% 90%,38% 100%,30% 85%,13% 84%,15% 67%,0% 58%,11% 44%,4% 28%,20% 24%,22% 7%,39% 13%)}
-.new{position:absolute;top:8px;right:8px;background:var(--lilac);color:var(--ink);font:15px var(--font-hand);padding:1px 10px;border-radius:999px;transform:rotate(6deg)}
-.cap{display:flex;flex-direction:column;gap:6px;padding:20px 4px 0}
-.name{font-size:14px;font-weight:500;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
-.meta{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12.5px}
-.old{color:var(--muted);text-decoration:line-through;font-variant-numeric:tabular-nums}
-.where{color:var(--cherry);font-weight:700;margin-left:auto;white-space:nowrap}
-.card:hover .where{text-decoration:underline}
+/* nhóm sản phẩm */
+.sections{display:flex;flex-direction:column;gap:34px}
+.sec{scroll-margin-top:128px}
+h2{font:700 26px/1.1 var(--font-display);letter-spacing:-.01em;margin-bottom:16px;display:flex;align-items:baseline;gap:10px}
+h2 .n{font:18px var(--font-hand);color:var(--muted)}
+.list{display:flex;flex-direction:column;gap:20px}
+.item{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:center}
+.item .pic{position:relative;aspect-ratio:1/1;border-radius:16px;overflow:hidden;border:2px solid var(--edge);box-shadow:5px 5px 0 var(--shadow);display:grid;place-items:center;transition:transform .15s}
+.item:hover .pic{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--shadow)}
+.item .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.item .pic svg{width:38%;height:38%}
+.item.flip .pic{order:2}
+.tag{position:absolute;top:8px;left:8px;background:var(--cherry);color:#fff;font:15px var(--font-hand);padding:0 10px;border-radius:999px}
+.txt{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.ttl{font-size:16px;font-weight:600;line-height:1.4;text-wrap:balance}
+.where{font-size:13px;font-weight:700;color:var(--cherry);white-space:nowrap}
+.item:hover .where{text-decoration:underline}
 
-.empty{grid-column:1/-1;text-align:center;padding:28px 0;font:20px var(--font-hand);color:var(--muted)}
-.foot{text-align:center;color:var(--muted);font-size:12px;display:flex;flex-direction:column;gap:4px;padding-top:8px;border-top:2px dashed var(--line)}
+.empty{text-align:center;padding:28px 0;font:20px var(--font-hand);color:var(--muted)}
+.foot{text-align:center;color:var(--muted);font-size:12px;display:flex;flex-direction:column;gap:4px;padding-top:12px;border-top:2px dashed var(--line)}
+
+/* bảng chọn nhóm */
+.sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.scrim{position:absolute;inset:0;background:var(--scrim)}
+.panel{position:relative;width:100%;max-width:520px;max-height:80%;overflow:auto;background:var(--paper);border-radius:22px 22px 0 0;border:2px solid var(--edge);border-bottom:0;padding:16px 18px 28px;animation:up .2s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.panel-head h3{font:700 19px var(--font-display)}
+.x{width:36px;height:36px;border-radius:50%;border:2px solid var(--edge);background:var(--paper);cursor:pointer;display:grid;place-items:center}
+.x svg{width:16px;height:16px}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cat{min-height:62px;border:2px solid var(--edge);border-radius:14px;background:var(--bg);font-weight:600;font-size:14px;line-height:1.3;padding:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center}
+.cat:hover{background:var(--butter);color:#2b1236}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -110,32 +116,40 @@ h2{font:700 28px/1.1 var(--font-display);letter-spacing:-.01em}
     <p class="bio" id="shop-bio"></p>
   </header>
 
-  <div class="ribbon" aria-hidden="true"><div class="track" id="ticker"></div></div>
-
   <nav class="links" id="links" aria-label="Kênh của shop"></nav>
 
-  <section aria-labelledby="shelf-title">
-    <div class="shelf-head">
-      <h2 id="shelf-title">Kệ đồ xinh</h2>
-      <span class="count" id="count"></span>
+  <div class="bar" id="bar">
+    <label class="search" for="q">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Tìm sản phẩm theo tên…" autocomplete="off">
+    </label>
+    <div class="chiprow">
+      <div class="chips" id="chips" role="group" aria-label="Nhảy tới nhóm sản phẩm"></div>
+      <button class="more" id="more" type="button" aria-label="Xem tất cả nhóm sản phẩm" aria-haspopup="dialog">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l5 5 5-5"/></svg>
+      </button>
     </div>
-    <div class="tools">
-      <label class="search" for="q">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="Tìm món bạn thích…" autocomplete="off">
-      </label>
-      <div class="chips" id="chips" role="group" aria-label="Lọc theo danh mục"></div>
-    </div>
-    <div class="grid" id="grid"><p class="empty">Đang bày đồ lên kệ…</p></div>
-  </section>
+  </div>
+
+  <div class="sections" id="sections"><p class="empty">Đang bày đồ lên kệ…</p></div>
 
   <footer class="foot" id="foot"></footer>
 </main>
 
+<div class="sheet" id="sheet" hidden>
+  <div class="scrim" id="scrim"></div>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="panel-head">
+      <h3 id="sheet-title">Danh sách nhóm sản phẩm</h3>
+      <button class="x" id="close" type="button" aria-label="Đóng"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+    </div>
+    <div class="cats" id="cats"></div>
+  </div>
+</div>
+
 <script>
 /* Giao diện. Nội dung (tên shop, kênh, sản phẩm) nằm trong products.json */
-const ALL = 'Tất cả';
-let PRODUCTS = [], cats = [ALL], active = ALL, query = '';
+let PRODUCTS = [], query = '';
 
 const ICONS = {
   heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
@@ -149,15 +163,13 @@ const ICONS = {
   gift:'<rect x="4" y="9" width="16" height="11" rx="1"/><path d="M3 9h18M12 9v11M12 9c-2-4-6-4-6-1.5S9 9 12 9zm0 0c2-4 6-4 6-1.5S15 9 12 9z"/>',
   drop:'<path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/>'
 };
-const TAPES = ['var(--mint)','var(--lilac)','var(--butter)'];
 const ARROW = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
 
 const safeUrl = u => (typeof u === 'string' && /^https:\/\//.test(u)) ? u : '#';
-const vnd = n => Number(n).toLocaleString('vi-VN') + 'đ';
-const short = n => n >= 1e6 ? String(Math.round(n / 1e5) / 10).replace('.', ',') + 'tr' : Math.round(n / 1000) + 'k';
 const fold = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
 function el(html){ const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; }
 function txt(tag, cls, s){ const e = document.createElement(tag); if(cls) e.className = cls; e.textContent = s; return e; }
+const slug = i => 'nhom-' + i;
 
 function renderHeader(cfg){
   const s = cfg.shop || {};
@@ -172,10 +184,6 @@ function renderHeader(cfg){
   document.getElementById('ring-text').textContent = (name.toUpperCase() + ' ✦ ').repeat(2);
   document.getElementById('shop-note').textContent = s.note || '';
   document.getElementById('shop-bio').textContent = s.bio || '';
-
-  const ticker = document.getElementById('ticker'); ticker.textContent = '';
-  const items = (cfg.ticker && cfg.ticker.length) ? cfg.ticker : [name];
-  for(let k = 0; k < 4; k++) items.forEach(t => { ticker.append(txt('span', '', t), txt('span', 'sep', '✦')); });
 
   const links = document.getElementById('links'); links.textContent = '';
   (cfg.channels || []).forEach((c, i) => {
@@ -198,27 +206,24 @@ function renderHeader(cfg){
   (s.footer || []).forEach(t => foot.appendChild(txt('span', '', t)));
 }
 
-function renderChips(){
-  const box = document.getElementById('chips'); box.textContent = '';
-  cats.forEach((c, i) => {
-    const b = txt('button', 'chip', c);
-    b.type = 'button';
-    b.style.setProperty('--r', (i % 2 ? 1.5 : -1.5) + 'deg');
-    b.setAttribute('aria-pressed', String(c === active));
-    b.onclick = () => { active = c; renderChips(); renderGrid(); };
-    box.appendChild(b);
-  });
+function groups(list){
+  const map = new Map();
+  list.forEach(p => { const c = p.cat || 'Khác'; if(!map.has(c)) map.set(c, []); map.get(c).push(p); });
+  return [...map.entries()];
 }
 
-function card(p, i){
-  const a = el('<a class="card" target="_blank" rel="noopener"></a>');
-  a.href = safeUrl(p.url);
-  a.style.setProperty('--r', [-1.6, 1.2, 1.8, -1.1][i % 4] + 'deg');
-  a.style.setProperty('--tape', TAPES[i % 3]);
-  a.style.setProperty('--tr', (i % 2 ? 4 : -3) + 'deg');
-  a.setAttribute('aria-label', `${p.name}, giá ${vnd(p.price)}, xem trên ${p.store || 'cửa hàng'}`);
+function goTo(i){
+  const t = document.getElementById(slug(i));
+  if(!t) return;
+  const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  t.scrollIntoView({behavior: smooth ? 'smooth' : 'auto', block:'start'});
+}
 
-  const photo = el('<div class="photo"></div>');
+function item(p, i){
+  const a = el('<a class="item" target="_blank" rel="noopener"></a>');
+  a.href = safeUrl(p.url);
+  if(i % 2) a.classList.add('flip');
+  a.setAttribute('aria-label', `${p.name}, xem trên ${p.store || 'cửa hàng'}`);
   const pic = el('<div class="pic"></div>');
   if(/^https:\/\//.test(p.img || '')){
     const im = new Image(); im.src = p.img; im.alt = ''; im.loading = 'lazy'; pic.appendChild(im);
@@ -227,41 +232,61 @@ function card(p, i){
     pic.style.background = `radial-gradient(circle at 30% 25%,hsl(${h} 90% 90%),hsl(${h} 70% 74%) 70%)`;
     pic.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="hsl(${h} 50% 26%)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[p.icon] || ICONS.heart}</svg>`;
   }
-  photo.appendChild(pic);
-  if(p.price) photo.appendChild(txt('span', 'price', short(p.price)));
-  if(p.old && p.price && p.old > p.price) photo.appendChild(txt('span', 'off', '-' + Math.round((1 - p.price / p.old) * 100) + '%'));
-  if(p.new) photo.appendChild(txt('span', 'new', 'mới'));
-
-  const cap = el('<div class="cap"></div>');
-  cap.appendChild(txt('span', 'name', p.name));
-  const meta = el('<div class="meta"></div>');
-  if(p.old && p.old > p.price) meta.appendChild(txt('span', 'old', vnd(p.old)));
-  meta.appendChild(txt('span', 'where', (p.store || 'Xem') + ' →'));
-  cap.appendChild(meta);
-  a.append(photo, cap);
+  if(p.new) pic.appendChild(txt('span', 'tag', 'mới'));
+  const t = el('<div class="txt"></div>');
+  t.append(txt('span', 'ttl', p.name), txt('span', 'where', 'Xem trên ' + (p.store || 'shop') + ' →'));
+  a.append(pic, t);
   return a;
 }
 
-function renderGrid(){
-  const grid = document.getElementById('grid'); grid.textContent = '';
+function renderAll(){
   const q = fold(query.trim());
-  const list = PRODUCTS.filter(p => (active === ALL || p.cat === active) && (!q || fold(p.name + ' ' + p.cat).includes(q)));
-  document.getElementById('count').textContent = list.length + ' món';
-  if(!list.length){ grid.appendChild(txt('p', 'empty', q ? 'Chưa có món nào khớp, thử từ khác nhé.' : 'Kệ này đang chờ đồ mới.')); return; }
-  list.forEach((p, i) => grid.appendChild(card(p, i)));
+  const filtered = PRODUCTS.filter(p => !q || fold(p.name + ' ' + (p.cat || '')).includes(q));
+  const box = document.getElementById('sections'); box.textContent = '';
+  if(!filtered.length){ box.appendChild(txt('p', 'empty', q ? 'Chưa có món nào khớp, thử từ khác nhé.' : 'Kệ đang chờ đồ mới.')); return; }
+  groups(filtered).forEach(([cat, items], gi) => {
+    const sec = el('<section class="sec"></section>'); sec.id = slug(gi);
+    const h = el('<h2></h2>'); h.append(document.createTextNode(cat), txt('span', 'n', items.length + ' món'));
+    const list = el('<div class="list"></div>');
+    items.forEach((p, i) => list.appendChild(item(p, i)));
+    sec.append(h, list); box.appendChild(sec);
+  });
 }
 
-document.getElementById('q').addEventListener('input', e => { query = e.target.value; renderGrid(); });
+function renderNav(){
+  const all = groups(PRODUCTS);
+  const chips = document.getElementById('chips'); chips.textContent = '';
+  const cats = document.getElementById('cats'); cats.textContent = '';
+  all.forEach(([cat, items], i) => {
+    const label = `${cat} (${items.length})`;
+    const go = () => {
+      if(query){ query = ''; document.getElementById('q').value = ''; renderAll(); }
+      const idx = groups(PRODUCTS).findIndex(g => g[0] === cat);
+      goTo(idx);
+    };
+    const b = txt('button', 'chip', label); b.type = 'button'; b.onclick = go; chips.appendChild(b);
+    const c = txt('button', 'cat', label); c.type = 'button'; c.onclick = () => { closeSheet(); setTimeout(go, 30); }; cats.appendChild(c);
+  });
+  document.getElementById('more').style.display = all.length > 1 ? '' : 'none';
+}
+
+const sheet = document.getElementById('sheet');
+function openSheet(){ sheet.hidden = false; document.getElementById('close').focus(); }
+function closeSheet(){ sheet.hidden = true; document.getElementById('more').focus({preventScroll:true}); }
+document.getElementById('more').onclick = openSheet;
+document.getElementById('close').onclick = closeSheet;
+document.getElementById('scrim').onclick = closeSheet;
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && !sheet.hidden) closeSheet(); });
+document.getElementById('q').addEventListener('input', e => { query = e.target.value; renderAll(); });
 
 fetch('products.json', {cache:'no-cache'})
   .then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
   .then(cfg => {
     PRODUCTS = (cfg.products || []).filter(p => p && p.name);
-    cats = [ALL, ...new Set(PRODUCTS.map(p => p.cat).filter(Boolean))];
-    renderHeader(cfg); renderChips(); renderGrid();
+    renderHeader(cfg); renderNav(); renderAll();
   })
   .catch(() => {
-    const g = document.getElementById('grid'); g.textContent = '';
+    const g = document.getElementById('sections'); g.textContent = '';
     g.appendChild(txt('p', 'empty', 'Không đọc được products.json. Hãy mở trang qua link GitHub Pages, không mở trực tiếp file.'));
   });
 </script>

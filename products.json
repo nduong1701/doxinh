@@ -1,6 +1,6 @@
 {
   "shop": {
-    "name": "Ở đây có đồ xinh của Me",
+    "name": "Ở đây có đồ xinh",
     "highlight": "đồ xinh",
     "note": "chọn món nào cũng xinh hết á!",
     "bio": "Góc nhỏ gom những món dễ thương, dễ dùng mà giá vẫn dễ chịu. Bấm vào món bạn thích để xem giá mới nhất.",
@@ -9,18 +9,85 @@
       "© Ở đây có đồ xinh"
     ]
   },
-  "ticker": ["Đồ xinh mới lên kệ mỗi tuần", "Freeship nhiều món", "Săn mã giảm giá cùng shop"],
   "channels": [
-    { "label": "Ghé shop trên Shopee", "note": "Mã giảm giá cập nhật mỗi ngày", "url": "https://shopee.vn" },
-    { "label": "TikTok", "note": "Video đập hộp", "url": "https://www.tiktok.com" },
-    { "label": "Nhắn Zalo", "note": "Hỏi nhanh về món đồ", "url": "https://zalo.me" }
+    {
+      "label": "Ghé shop trên Shopee",
+      "note": "Mã giảm giá cập nhật mỗi ngày",
+      "url": "https://shopee.vn"
+    },
+    {
+      "label": "Xem video trên TikTok",
+      "note": "Review và đập hộp",
+      "url": "https://www.tiktok.com"
+    }
   ],
   "products": [
-    { "name": "Kẹp tóc nơ satin (mẫu)", "cat": "Phụ kiện", "price": 39000, "old": 59000, "url": "https://shopee.vn", "store": "Shopee", "hue": 340, "icon": "bow", "new": true },
-    { "name": "Cốc sứ hình đám mây (mẫu)", "cat": "Nhà xinh", "price": 89000, "old": null, "url": "https://shopee.vn", "store": "Shopee", "hue": 200, "icon": "cup" },
-    { "name": "Túi tote canvas in hoa nhí (mẫu)", "cat": "Phụ kiện", "price": 119000, "old": 159000, "url": "https://shopee.vn", "store": "TikTok Shop", "hue": 40, "icon": "bag" },
-    { "name": "Gương mini cầm tay viền gợn sóng (mẫu)", "cat": "Làm đẹp", "price": 49000, "old": null, "url": "https://shopee.vn", "store": "Shopee", "hue": 280, "icon": "mirror", "new": true },
-    { "name": "Đèn ngủ hình cây nấm (mẫu)", "cat": "Nhà xinh", "price": 135000, "old": 179000, "url": "https://shopee.vn", "store": "Shopee", "hue": 20, "icon": "lamp" },
-    { "name": "Sổ tay bìa vải kẻ ô (mẫu)", "cat": "Văn phòng phẩm", "price": 65000, "old": null, "url": "https://shopee.vn", "store": "Shopee", "hue": 150, "icon": "book" }
+    {
+      "name": "Kẹp tóc nơ satin (mẫu)",
+      "cat": "Phụ kiện",
+      "url": "https://shopee.vn",
+      "store": "Shopee",
+      "hue": 340,
+      "icon": "bow",
+      "new": true
+    },
+    {
+      "name": "Scrunchie lụa mềm 3 màu (mẫu)",
+      "cat": "Phụ kiện",
+      "url": "https://shopee.vn",
+      "store": "Shopee",
+      "hue": 300,
+      "icon": "bow"
+    },
+    {
+      "name": "Túi tote canvas in hoa nhí (mẫu)",
+      "cat": "Túi xinh",
+      "url": "https://shopee.vn",
+      "store": "Shopee",
+      "hue": 40,
+      "icon": "bag"
+    },
+    {
+      "name": "Túi đeo chéo mini da bóng (mẫu)",
+      "cat": "Túi xinh",
+      "url": "https://shopee.vn",
+      "store": "Shopee",
+      "hue": 20,
+      "icon": "bag",
+      "new": true
+    },
+    {
+      "name": "Cốc sứ hình đám mây (mẫu)",
+      "cat": "Nhà xinh",
+      "url": "https://shopee.vn",
+      "store": "Shopee",
+      "hue": 200,
+      "icon": "cup"
+    },
+    {
+      "name": "Đèn ngủ hình cây nấm (mẫu)",
+      "cat": "Nhà xinh",
+      "url": "https://shopee.vn",
+      "store": "Shopee",
+      "hue": 45,
+      "icon": "lamp"
+    },
+    {
+      "name": "Gương mini cầm tay viền gợn sóng (mẫu)",
+      "cat": "Làm đẹp",
+      "url": "https://shopee.vn",
+      "store": "Shopee",
+      "hue": 280,
+      "icon": "mirror",
+      "new": true
+    },
+    {
+      "name": "Sổ tay bìa vải kẻ ô (mẫu)",
+      "cat": "Văn phòng phẩm",
+      "url": "https://shopee.vn",
+      "store": "Shopee",
+      "hue": 150,
+      "icon": "book"
+    }
   ]
 }
